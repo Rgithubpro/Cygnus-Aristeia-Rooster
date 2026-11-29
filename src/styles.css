@@ -214,17 +214,51 @@ code { background: var(--bg); border-radius: var(--r-xs, 0.3rem); padding: 0.05r
 .qr-groot { width: 14rem; height: 14rem; background: #fff; border-radius: var(--r-xs, 0.5rem); }
 
 /* ---------- printing ---------- */
+.rij-onder { align-items: flex-end; flex-wrap: nowrap; }
+.rij-onder .print-knop { white-space: nowrap; flex: none; }
 #print-area { display: none; }
 @media print {
+  @page { margin: 12mm; }
   #root { display: none !important; }
-  #print-area { display: block; color: #000; background: #fff; font-family: var(--font-body, var(--sans)); }
-  .print-pagina { page-break-after: always; padding: 0 0 1rem; }
-  .print-pagina h1 { font-size: 1.5rem; margin-bottom: 0.6rem; }
-  .print-pagina h2 { font-size: 1.1rem; margin: 1rem 0 0.4rem; }
+  #print-area { display: block; color: #000; background: #fff; }
+  .print-pagina { break-after: page; page-break-after: always; padding: 0 0 1rem; }
+  .print-pagina:last-child { break-after: auto; page-break-after: auto; }
   .print-pagina table { width: 100%; border-collapse: collapse; }
-  .print-pagina th, .print-pagina td { border: 1px solid #999; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.95rem; }
-  .print-pagina.qr { text-align: center; }
+  .print-pagina tr { break-inside: avoid; page-break-inside: avoid; }
+  .print-pagina.qr { text-align: center; font-family: var(--font-body, var(--sans)); }
+  .print-pagina.qr h1 { font-size: 1.5rem; margin-bottom: 0.6rem; }
   .print-pagina.qr img { width: 14rem; height: 14rem; }
+
+  /* simple: plain black and white, system font */
+  .print-pagina.eenvoudig { font-family: Arial, Helvetica, sans-serif; color: #000; }
+  .print-pagina.eenvoudig h1 { font-family: inherit; font-size: 1.4rem; margin: 0 0 0.6rem; }
+  .print-pagina.eenvoudig h2 { font-family: inherit; font-size: 1.05rem; margin: 1rem 0 0.4rem; }
+  .print-pagina.eenvoudig th, .print-pagina.eenvoudig td { border: 1px solid #888; padding: 0.35rem 0.5rem; text-align: left; font-size: 0.95rem; }
+  .print-pagina.eenvoudig th { background: #eee; }
+
+  /* nice: class colors, fonts, corners, logo and emoji, always on white paper */
+  .print-pagina.mooi, .print-pagina.mooi * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-pagina.mooi { font-family: var(--font-body, var(--sans)); color: #1b1b1b; }
+  .print-pagina.mooi h1, .print-pagina.mooi h2 { font-family: var(--font-kop, var(--serif)); }
+  .pp-kop { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--p-acc); color: var(--p-acc-ink); border-radius: var(--r-l, 0.9rem); background-size: cover; background-position: center; }
+  .pp-kop.met-banner { color: #fff; }
+  .pp-kop h1 { font-size: 1.9rem; line-height: 1.1; margin: 0; color: inherit; }
+  .pp-klas { margin: 0 0 0.15rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+  .pp-slogan { margin: 0.25rem 0 0; font-size: 0.95rem; opacity: 0.95; }
+  .pp-logo { width: 4.2rem; height: 4.2rem; object-fit: contain; border-radius: var(--r-m, 0.6rem); background: #fff; padding: 0.2rem; flex: none; }
+  .pp-emoji { font-size: 3rem; line-height: 1; flex: none; }
+  .pp-strook { margin: 0.5rem 0 0; text-align: center; letter-spacing: 0.1em; font-size: 1rem; overflow: hidden; white-space: nowrap; }
+  .pp-dag h2 { margin: 1.1rem 0 0.4rem; font-size: 1.15rem; color: var(--p-acc); border-bottom: 3px solid var(--p-acc2); padding-bottom: 0.2rem; }
+  .pp-dag table { border-spacing: 0 0.3rem; border-collapse: separate; }
+  .pp-dag th { background: var(--p-acc2); color: var(--p-acc2-ink); text-align: left; padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+  .pp-dag th:first-child { border-radius: var(--r-xs, 0.4rem) 0 0 var(--r-xs, 0.4rem); }
+  .pp-dag th:last-child { border-radius: 0 var(--r-xs, 0.4rem) var(--r-xs, 0.4rem) 0; }
+  .pp-dag td { padding: 0.45rem 0.6rem; vertical-align: top; font-size: 0.95rem; background: color-mix(in srgb, var(--kc) 9%, #fff); border-top: 1px solid color-mix(in srgb, var(--kc) 30%, #fff); border-bottom: 1px solid color-mix(in srgb, var(--kc) 30%, #fff); }
+  .pp-dag td:first-child { border-left: 6px solid var(--kc); border-radius: var(--r-xs, 0.4rem) 0 0 var(--r-xs, 0.4rem); white-space: nowrap; font-weight: 700; }
+  .pp-dag td:last-child { border-right: 1px solid color-mix(in srgb, var(--kc) 30%, #fff); border-radius: 0 var(--r-xs, 0.4rem) var(--r-xs, 0.4rem) 0; }
+  .pp-ae { margin-right: 0.35rem; }
+  .pp-oms { display: block; font-size: 0.82rem; color: #555; margin-top: 0.1rem; }
+  .pp-leeg { color: #666; margin: 0.3rem 0; }
 }
 
 /* ---------- v3: class theme, logo, emoji picker ---------- */

@@ -722,6 +722,12 @@ export const TEKSTEN = {
   'Hulp nodig?': 'Hulp nodig?',
   'Lukt iets niet, kijk dan bij ⚙️ Instellingen. Daar kun je een technisch rapport kopiëren om naar de organisatie te sturen.': 'Lukt iets niet, kijk dan bij ⚙️ Instellingen. Daar kun je een technisch rapport kopiëren om naar de organisatie te sturen.',
   '📖 Meer uitleg op de wiki': '📖 Meer uitleg op de wiki',
+  // ===== NEW (added by teksten:sync) =====
+  'Hoe moet het eruitzien?': 'Hoe moet het eruitzien?',
+  'Eenvoudig': 'Eenvoudig',
+  'Mooi': 'Mooi',
+  'Met het logo, de kleuren, het lettertype en de emoji van je klas, op wit papier.': 'Met het logo, de kleuren, het lettertype en de emoji van je klas, op wit papier.',
+  'Simpel zwart-wit overzicht zonder plaatjes. Gebruikt het minste inkt.': 'Simpel zwart-wit overzicht zonder plaatjes. Gebruikt het minste inkt.',
 }
 
 // Messages for error codes from the database (shown when something is refused).

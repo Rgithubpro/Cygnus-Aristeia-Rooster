@@ -62,7 +62,7 @@ export default function Rooster() {
 
   return (
     <div className="stack">
-      <div className="rij">
+      <div className="rij rij-onder">
         <label className="veld grow">
           <span>{txt('Rooster van')}</span>
           <select value={wie} onChange={(e) => setWie(e.target.value)}>
@@ -75,7 +75,7 @@ export default function Rooster() {
             ))}
           </select>
         </label>
-        <button className="btn ghost klein" onClick={() => setPrinten(true)}>
+        <button className="btn ghost print-knop" onClick={() => setPrinten(true)}>
           🖨️ {txt('Printen')}
         </button>
       </div>
