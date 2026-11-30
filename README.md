@@ -69,6 +69,7 @@ For Cloudflare Workers Builds, configure the `VITE_*` values as build variables 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — project structure, runtime architecture, auth model and deployment boundaries
 - [CONFIGURATION.md](./CONFIGURATION.md) — Supabase setup, environment variables, push notifications, analytics and Cloudflare deployment
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — local workflow and contribution expectations
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — community standards and enforcement
 - [LICENSE](./LICENSE) — MIT License
 
 ## License
